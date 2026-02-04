@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Smart Home Control</title>
+        <link rel="icon" type="image/x-icon"
+            href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'></text></svg>">
+        <!-- Google Fonts - Poppins -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+            rel="stylesheet">
+        <!-- Tailwind CSS -->
+        <script src="https://cdn.tailwindcss.com"></script>
+        <!-- Feather Icons -->
+        <script src="https://unpkg.com/feather-icons"></script>
+        <script
+            src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+        <!-- Custom Styles -->
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body class="bg-black text-white overflow-x-hidden">
+        <!-- Main Container -->
+        <div class="flex min-h-screen">
+
+            <!-- Animated Sidebar -->
+            <aside id="sidebar"
+                class="sidebar fixed left-0 top-0 h-full z-50 transition-all duration-500 glass-panel border-r border-white/10">
+                <div class="sidebar-content flex flex-col h-full">
+                    <!-- Logo Section -->
+                    <div class="p-6 border-b border-white/10">
+                        <div class="flex items-center gap-3 logo-container">
+                            <div
+                                class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center shadow-lg shadow-cyan-500/30">
+                                <i data-feather="home"
+                                    class="w-5 h-5 text-white"></i>
+                            </div>
+                            <span
+                                class="sidebar-text text-xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">Smart
+                                Home</span>
+                        </div>
+                    </div>
+
+                    <!-- Navigation Menu -->
+                    <nav class="flex-1 py-6 px-3">
+                        <ul class="space-y-2">
+                            <li>
+                                <a href="#dashboard"
+                                    class="nav-link active flex items-center gap-4 px-4 py-3 rounded-xl transition-all duration-300 group">
+                                    <i data-feather="grid"
+                                        class="w-5 h-5 text-cyan-400 group-hover:text-cyan-300 transition-colors"></i>
+                                    <span
+                                        class="sidebar-text font-medium">Dashboard</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#devices"
+                                    class="nav-link flex items-center gap-4 px-4 py-3 rounded-xl transition-all duration-300 group">
+                                    <i data-feather="cpu"
+                                        class="w-5 h-5 text-gray-400 group-hover:text-cyan-400 transition-colors"></i>
+                                    <span
+                                        class="sidebar-text font-medium">Devices</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#schedule"
+                                    class="nav-link flex items-center gap-4 px-4 py-3 rounded-xl transition-all duration-300 group">
+                                    <i data-feather="clock"
+                                        class="w-5 h-5 text-gray-400 group-hover:text-cyan-400 transition-colors"></i>
+                                    <span
+                                        class="sidebar-text font-medium">Schedule</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#activity"
+                                    class="nav-link flex items-center gap-4 px-4 py-3 rounded-xl transition-all duration-300 group">
+                                    <i data-feather="activity"
+                                        class="w-5 h-5 text-gray-400 group-hover:text-cyan-400 transition-colors"></i>
+                                    <span
+                                        class="sidebar-text font-medium">Activity
+                                        Log</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#settings"
+                                    class="nav-link flex items-center gap-4 px-4 py-3 rounded-xl transition-all duration-300 group">
+                                    <i data-feather="settings"
+                                        class="w-5 h-5 text-gray-400 group-hover:text-cyan-400 transition-colors"></i>
+                                    <span
+                                        class="sidebar-text font-medium">Settings</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+
+                    <!-- Collapse Button -->
+                    <div class="p-4 border-t border-white/10">
+                        <button id="collapseBtn"
+                            class="w-full flex items-center justify-center gap-3 px-4 py-3 rounded-xl bg-white/5 hover:bg-white/10 transition-all duration-300 group">
+                            <i data-feather="chevron-left"
+                                class="w-5 h-5 text-cyan-400 collapse-icon transition-transform duration-500"></i>
+                            <span
+                                class="sidebar-text font-medium">Collapse</span>
+                        </button>
+                    </div>
+
+                    <!-- Smart Assistant -->
+                    <div class="p-4">
+                        <button id="voiceBtn"
+                            class="w-full flex items-center gap-3 px-4 py-4 rounded-xl bg-gradient-to-r from-cyan-500/20 to-blue-500/20 border border-cyan-500/30 hover:border-cyan-400 transition-all duration-300 group voice-btn">
+                            <div class="voice-wave flex gap-1">
+                                <span
+                                    class="w-1 h-4 bg-cyan-400 rounded-full animate-wave"></span>
+                                <span
+                                    class="w-1 h-6 bg-cyan-400 rounded-full animate-wave delay-100"></span>
+                                <span
+                                    class="w-1 h-4 bg-cyan-400 rounded-full animate-wave delay-200"></span>
+                            </div>
+                            <span
+                                class="sidebar-text font-medium text-cyan-400">Voice
+                                Control</span>
+                        </button>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Sidebar Overlay for Mobile -->
+            <div id="sidebarOverlay"
+                class="fixed inset-0 bg-black/50 backdrop-blur-sm z-40 hidden lg:hidden transition-opacity duration-300"></div>
+
+            <!-- Main Content -->
+            <main id="mainContent"
+                class="flex-1 ml-64 transition-all duration-500">
+                <!-- Top Bar -->
+                <header
+                    class="sticky top-0 z-30 glass-panel border-b border-white/10 px-6 py-4">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-4">
+                            <button id="mobileMenuBtn"
+                                class="lg:hidden p-2 rounded-lg hover:bg-white/10 transition-colors">
+                                <i data-feather="menu" class="w-6 h-6"></i>
+                            </button>
+                            <div>
+                                <h1
+                                    class="text-2xl font-bold text-white">Dashboard</h1>
+                                <p class="text-sm text-gray-400"
+                                    id="dateDisplay">Loading...</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-6">
+                            <!-- Live Clock -->
+                            <div
+                                class="hidden sm:flex items-center gap-3 px-4 py-2 rounded-lg glass-card">
+                                <i data-feather="clock"
+                                    class="w-5 h-5 text-cyan-400"></i>
+                                <span id="clockDisplay"
+                                    class="font-mono text-lg font-semibold text-cyan-400">00:00:00</span>
+                            </div>
+
+                            <!-- Notifications -->
+                            <button id="notifBtn"
+                                class="relative p-2 rounded-lg hover:bg-white/10 transition-colors">
+                                <i data-feather="bell"
+                                    class="w-6 h-6 text-gray-300"></i>
+                                <span id="notifBadge"
+                                    class="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full animate-pulse"></span>
+                            </button>
+
+                            <!-- User Profile -->
+                            <div class="flex items-center gap-3">
+                                <div
+                                    class="w-10 h-10 rounded-full bg-gradient-to-br from-cyan-400 to-blue-600 p-[2px]">
+                                    <div
+                                        class="w-full h-full rounded-full bg-black flex items-center justify-center">
+                                        <i data-feather="user"
+                                            class="w-5 h-5 text-cyan-400"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </header>
+
+                <!-- Dashboard Content -->
+                <div class="p-6 space-y-6">
+
+                    <!-- Welcome Section -->
+                    <section
+                        class="glass-card rounded-2xl p-6 sm:p-8 relative overflow-hidden">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-r from-cyan-500/10 via-blue-500/10 to-purple-500/10"></div>
+                        <div
+                            class="absolute -right-20 -top-20 w-64 h-64 bg-cyan-500/20 rounded-full blur-3xl"></div>
+                        <div class="relative z-10">
+                            <h2
+                                class="text-3xl sm:text-4xl font-bold mb-2">Welcome
+                                to <span
+                                    class="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">Smart
+                                    Home</span> 🏠</h2>
+                            <p class="text-gray-400 max-w-2xl">Control your
+                                Smart Home at your fingertips.</p>
+                        </div>
+                    </section>
+
+                    <!-- Energy Usage Section -->
+                    <section class="glass-card rounded-2xl p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3
+                                class="text-lg font-semibold flex items-center gap-2">
+                                <i data-feather="zap"
+                                    class="w-5 h-5 text-yellow-400"></i>
+                                Energy Usage
+                            </h3>
+                            <span id="energyValue"
+                                class="text-2xl font-bold text-yellow-400">2.4
+                                kWh</span>
+                        </div>
+                        <div
+                            class="relative h-4 bg-gray-800 rounded-full overflow-hidden">
+                            <div id="energyBar"
+                                class="absolute left-0 top-0 h-full bg-gradient-to-r from-green-400 via-yellow-400 to-red-500 rounded-full transition-all duration-1000"
+                                style="width: 45%"></div>
+                        </div>
+                        <div
+                            class="flex justify-between mt-2 text-sm text-gray-400">
+                            <span>Low</span>
+                            <span>Moderate</span>
+                            <span>High</span>
+                        </div>
+                    </section>
+
+                    <!-- Devices Grid -->
+                    <section id="devices">
+                        <h3
+                            class="text-xl font-semibold mb-4 flex items-center gap-2">
+                            <i data-feather="cpu"
+                                class="w-5 h-5 text-cyan-400"></i>
+                            Smart Devices
+                        </h3>
+                        <div
+                            class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+
+                            <!-- Smart Light -->
+                            <div
+                                class="device-card glass-card rounded-2xl p-6 transition-all duration-300"
+                                data-device="light">
+                                <div
+                                    class="flex items-start justify-between mb-4">
+                                    <div class="flex items-center gap-3">
+                                        <div
+                                            class="w-12 h-12 rounded-xl bg-yellow-500/20 flex items-center justify-center device-icon transition-all duration-300">
+                                            <i data-feather="lightbulb"
+                                                class="w-6 h-6 text-yellow-500"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-semibold">Smart
+                                                Light</h4>
+                                            <p
+                                                class="text-sm text-gray-400">Living
+                                                Room</p>
+                                        </div>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="lightToggle"
+                                            class="device-toggle">
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <div
+                                        class="battery-indicator flex items-center gap-2">
+                                        <i data-feather="battery"
+                                            class="w-4 h-4 text-green-400"></i>
+                                        <span class="text-sm text-green-400"
+                                            id="lightBattery">87%</span>
+                                    </div>
+                                    <span
+                                        class="status-text text-sm text-gray-400">OFF</span>
+                                </div>
+                            </div>
+
+                            <!-- Smart Fan -->
+                            <div
+                                class="device-card glass-card rounded-2xl p-6 transition-all duration-300"
+                                data-device="fan">
+                                <div
+                                    class="flex items-start justify-between mb-4">
+                                    <div class="flex items-center gap-3">
+                                        <div
+                                            class="w-12 h-12 rounded-xl bg-blue-500/20 flex items-center justify-center device-icon transition-all duration-300">
+                                            <i data-feather="wind"
+                                                class="w-6 h-6 text-blue-500 fan-icon"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-semibold">Smart
+                                                Fan</h4>
+                                            <p
+                                                class="text-sm text-gray-400">Bedroom</p>
+                                        </div>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="fanToggle"
+                                            class="device-toggle">
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                                <div class="speed-control mt-4"
+                                    id="fanSpeedControl" style="display: none;">
+                                    <div class="flex gap-2">
+                                        <button
+                                            class="speed-btn flex-1 py-2 rounded-lg text-sm transition-all duration-300"
+                                            data-speed="low">Low</button>
+                                        <button
+                                            class="speed-btn flex-1 py-2 rounded-lg text-sm transition-all duration-300"
+                                            data-speed="medium">Med</button>
+                                        <button
+                                            class="speed-btn flex-1 py-2 rounded-lg text-sm transition-all duration-300"
+                                            data-speed="high">High</button>
+                                    </div>
+                                </div>
+                                <div
+                                    class="flex items-center justify-between mt-4">
+                                    <div
+                                        class="battery-indicator flex items-center gap-2">
+                                        <i data-feather="battery"
+                                            class="w-4 h-4 text-green-400"></i>
+                                        <span class="text-sm text-green-400"
+                                            id="fanBattery">92%</span>
+                                    </div>
+                                    <span
+                                        class="status-text text-sm text-gray-400">OFF</span>
+                                </div>
+                            </div>
+
+                            <!-- Smart AC -->
+                            <div
+                                class="device-card glass-card rounded-2xl p-6 transition-all duration-300"
+                                data-device="ac">
+                                <div
+                                    class="flex items-start justify-between mb-4">
+                                    <div class="flex items-center gap-3">
+                                        <div
+                                            class="w-12 h-12 rounded-xl bg-cyan-500/20 flex items-center justify-center device-icon transition-all duration-300">
+                                            <i data-feather="thermometer"
+                                                class="w-6 h-6 text-cyan-500"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-semibold">Smart
+                                                AC</h4>
+                                            <p
+                                                class="text-sm text-gray-400">Master
+                                                Bedroom</p>
+                                        </div>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="acToggle"
+                                            class="device-toggle">
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                                <div class="temp-control mt-4"
+                                    id="acTempControl" style="display: none;">
+                                    <div
+                                        class="flex items-center justify-between mb-2">
+                                        <button id="tempDown"
+                                            class="w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors">
+                                            <i data-feather="minus"
+                                                class="w-5 h-5"></i>
+                                        </button>
+                                        <span id="tempValue"
+                                            class="text-3xl font-bold text-cyan-400">24°C</span>
+                                        <button id="tempUp"
+                                            class="w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors">
+                                            <i data-feather="plus"
+                                                class="w-5 h-5"></i>
+                                        </button>
+                                    </div>
+                                    <input type="range" id="tempSlider" min="16"
+                                        max="30" value="24"
+                                        class="w-full temp-slider">
+                                    <div
+                                        class="flex justify-between text-xs text-gray-400 mt-1">
+                                        <span>16°C</span>
+                                        <span>30°C</span>
+                                    </div>
+                                </div>
+                                <div
+                                    class="flex items-center justify-between mt-4">
+                                    <div
+                                        class="battery-indicator flex items-center gap-2">
+                                        <i data-feather="battery"
+                                            class="w-4 h-4 text-yellow-400"></i>
+                                        <span class="text-sm text-yellow-400"
+                                            id="acBattery">45%</span>
+                                    </div>
+                                    <span
+                                        class="status-text text-sm text-gray-400">OFF</span>
+                                </div>
+                            </div>
+
+                            <!-- Smart Door Lock -->
+                            <div
+                                class="device-card glass-card rounded-2xl p-6 transition-all duration-300"
+                                data-device="door">
+                                <div
+                                    class="flex items-start justify-between mb-4">
+                                    <div class="flex items-center gap-3">
+                                        <div
+                                            class="w-12 h-12 rounded-xl bg-red-500/20 flex items-center justify-center device-icon transition-all duration-300">
+                                            <i data-feather="lock"
+                                                class="w-6 h-6 text-red-500 door-icon"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-semibold">Door
+                                                Lock</h4>
+                                            <p
+                                                class="text-sm text-gray-400">Front
+                                                Door</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button id="doorBtn"
+                                    class="w-full py-3 rounded-xl font-semibold transition-all duration-300 lock-btn locked">
+                                    <span
+                                        class="flex items-center justify-center gap-2">
+                                        <i data-feather="lock"
+                                            class="w-5 h-5"></i>
+                                        <span>Locked</span>
+                                    </span>
+                                </button>
+                                <div
+                                    class="flex items-center justify-between mt-4">
+                                    <div
+                                        class="battery-indicator flex items-center gap-2">
+                                        <i data-feather="battery"
+                                            class="w-4 h-4 text-green-400"></i>
+                                        <span class="text-sm text-green-400"
+                                            id="doorBattery">78%</span>
+                                    </div>
+                                    <span
+                                        class="status-text text-sm text-red-400">Locked</span>
+                                </div>
+                            </div>
+
+                            <!-- Security Camera -->
+                            <div
+                                class="device-card glass-card rounded-2xl p-6 transition-all duration-300"
+                                data-device="camera">
+                                <div
+                                    class="flex items-start justify-between mb-4">
+                                    <div class="flex items-center gap-3">
+                                        <div
+                                            class="w-12 h-12 rounded-xl bg-purple-500/20 flex items-center justify-center device-icon transition-all duration-300">
+                                            <i data-feather="video"
+                                                class="w-6 h-6 text-purple-500"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-semibold">Security
+                                                Cam</h4>
+                                            <p
+                                                class="text-sm text-gray-400">Backyard</p>
+                                        </div>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="cameraToggle"
+                                            class="device-toggle">
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                                <div
+                                    class="camera-preview relative rounded-xl overflow-hidden aspect-video bg-gray-900"
+                                    id="cameraPreview" style="display: none;">
+                                    <div
+                                        class="absolute inset-0 flex items-center justify-center">
+                                        <div class="text-center">
+                                            <i data-feather="wifi"
+                                                class="w-8 h-8 text-green-400 mx-auto mb-2 animate-pulse"></i>
+                                            <p
+                                                class="text-sm text-gray-400">Live
+                                                Feed Active</p>
+                                        </div>
+                                    </div>
+                                    <div
+                                        class="absolute top-2 left-2 px-2 py-1 bg-red-500 rounded text-xs font-bold animate-pulse">LIVE</div>
+                                    <div
+                                        class="absolute bottom-2 right-2 text-xs text-gray-400 font-mono">CAM-01</div>
+                                </div>
+                                <div
+                                    class="flex items-center justify-between mt-4">
+                                    <div
+                                        class="battery-indicator flex items-center gap-2">
+                                        <i data-feather="battery"
+                                            class="w-4 h-4 text-green-400"></i>
+                                        <span class="text-sm text-green-400"
+                                            id="cameraBattery">94%</span>
+                                    </div>
+                                    <span
+                                        class="status-text text-sm text-gray-400">OFF</span>
+                                </div>
+                            </div>
+
+                            <!-- Quick Scene -->
+                            <div class="glass-card rounded-2xl p-6">
+                                <h4
+                                    class="font-semibold mb-4 flex items-center gap-2">
+                                    <i data-feather="layers"
+                                        class="w-5 h-5 text-cyan-400"></i>
+                                    Quick Scenes
+                                </h4>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <button
+                                        class="scene-btn py-3 px-4 rounded-xl text-sm font-medium transition-all duration-300"
+                                        data-scene="home">
+                                        <span
+                                            class="flex flex-col items-center gap-2">
+                                            <i data-feather="home"
+                                                class="w-5 h-5"></i>
+                                            Home
+                                        </span>
+                                    </button>
+                                    <button
+                                        class="scene-btn py-3 px-4 rounded-xl text-sm font-medium transition-all duration-300"
+                                        data-scene="away">
+                                        <span
+                                            class="flex flex-col items-center gap-2">
+                                            <i data-feather="log-out"
+                                                class="w-5 h-5"></i>
+                                            Away
+                                        </span>
+                                    </button>
+                                    <button
+                                        class="scene-btn py-3 px-4 rounded-xl text-sm font-medium transition-all duration-300"
+                                        data-scene="sleep">
+                                        <span
+                                            class="flex flex-col items-center gap-2">
+                                            <i data-feather="moon"
+                                                class="w-5 h-5"></i>
+                                            Sleep
+                                        </span>
+                                    </button>
+                                    <button
+                                        class="scene-btn py-3 px-4 rounded-xl text-sm font-medium transition-all duration-300"
+                                        data-scene="movie">
+                                        <span
+                                            class="flex flex-col items-center gap-2">
+                                            <i data-feather="film"
+                                                class="w-5 h-5"></i>
+                                            Movie
+                                        </span>
+                                    </button>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- Schedule Section -->
+                    <section id="schedule" class="glass-card rounded-2xl p-6">
+                        <h3
+                            class="text-xl font-semibold mb-4 flex items-center gap-2">
+                            <i data-feather="clock"
+                                class="w-5 h-5 text-cyan-400"></i>
+                            Device Schedule
+                        </h3>
+                        <div
+                            class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                            <div
+                                class="schedule-item p-4 rounded-xl bg-white/5">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <i data-feather="sunrise"
+                                        class="w-5 h-5 text-yellow-400"></i>
+                                    <span class="font-medium">Morning
+                                        Lights</span>
+                                </div>
+                                <p class="text-sm text-gray-400 mb-3">Turn on
+                                    lights at 6:00 AM</p>
+                                <label class="toggle-switch small">
+                                    <input type="checkbox"
+                                        class="schedule-toggle"
+                                        data-schedule="morning">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div
+                                class="schedule-item p-4 rounded-xl bg-white/5">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <i data-feather="thermometer"
+                                        class="w-5 h-5 text-cyan-400"></i>
+                                    <span class="font-medium">Auto AC</span>
+                                </div>
+                                <p class="text-sm text-gray-400 mb-3">Cool to
+                                    22°C at 6:00 PM</p>
+                                <label class="toggle-switch small">
+                                    <input type="checkbox"
+                                        class="schedule-toggle"
+                                        data-schedule="ac">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div
+                                class="schedule-item p-4 rounded-xl bg-white/5">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <i data-feather="lock"
+                                        class="w-5 h-5 text-red-400"></i>
+                                    <span class="font-medium">Auto Lock</span>
+                                </div>
+                                <p class="text-sm text-gray-400 mb-3">Lock doors
+                                    at 10:30 PM</p>
+                                <label class="toggle-switch small">
+                                    <input type="checkbox"
+                                        class="schedule-toggle"
+                                        data-schedule="lock">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div
+                                class="schedule-item p-4 rounded-xl bg-white/5">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <i data-feather="moon"
+                                        class="w-5 h-5 text-purple-400"></i>
+                                    <span class="font-medium">Sleep Mode</span>
+                                </div>
+                                <p class="text-sm text-gray-400 mb-3">All off at
+                                    11:00 PM</p>
+                                <label class="toggle-switch small">
+                                    <input type="checkbox"
+                                        class="schedule-toggle"
+                                        data-schedule="sleep">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Activity Log Section -->
+                    <section id="activity" class="glass-card rounded-2xl p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3
+                                class="text-xl font-semibold flex items-center gap-2">
+                                <i data-feather="activity"
+                                    class="w-5 h-5 text-cyan-400"></i>
+                                Activity Log
+                            </h3>
+                            <button id="clearLog"
+                                class="px-4 py-2 rounded-lg text-sm bg-white/10 hover:bg-white/20 transition-colors">
+                                Clear History
+                            </button>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full">
+                                <thead>
+                                    <tr
+                                        class="text-left text-sm text-gray-400 border-b border-white/10">
+                                        <th class="pb-3 font-medium">Device</th>
+                                        <th class="pb-3 font-medium">Action</th>
+                                        <th class="pb-3 font-medium">Time</th>
+                                        <th class="pb-3 font-medium">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="activityLog" class="text-sm">
+                                    <!-- Activity items will be dynamically added here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                </div>
+            </main>
+        </div>
+
+        <!-- Voice Assistant Overlay -->
+        <div id="voiceOverlay"
+            class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm">
+            <div class="text-center">
+                <div class="voice-circle mb-6">
+                    <div class="voice-ring ring-1"></div>
+                    <div class="voice-ring ring-2"></div>
+                    <div class="voice-ring ring-3"></div>
+                    <div class="voice-core">
+                        <i data-feather="mic"
+                            class="w-12 h-12 text-cyan-400"></i>
+                    </div>
+                </div>
+                <h3 class="text-2xl font-bold mb-2">Listening...</h3>
+                <p class="text-gray-400">Say a command like "Turn on lights"</p>
+                <button id="closeVoice"
+                    class="mt-8 px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 transition-colors">
+                    Cancel
+                </button>
+            </div>
+        </div>
+
+        <!-- Notification Toast Container -->
+        <div id="toastContainer"
+            class="fixed bottom-6 right-6 z-50 flex flex-col gap-3"></div>
+
+        <!-- Audio for sound effects -->
+        <audio id="clickSound" preload="auto">
+            <source
+                src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBTGH0fPTgjMGHm7A7+OZSA0PVanu8blqFgU7k9n1unEiBC13yO7ZfS0GI33T89GFNwUec8Lu1n4wBhxqv+zclzQGH3XH7tR+NQYgftT0zYUzBhxwv+zYmDYGH3XH7dV9NQYhftT0zYUzBhxvv+zYmDYGH3bH7tV9NQYhftT0zYUzBhxwv+zYmDYGH3XH7dV9NQYhftT0zYUzBhxuv+zYmDYGH3XH7tV9NQYhftT0zYUzBhxwv+zYmDYGH3XH7dV9NQYhftT0zYUzBhxvv+zYmDYGH3bH7tV9NQYhftT0zYUzBhxwv+zYmDYGH3XH7dV9NQYhftT0zYUzBhxuv+zYmDYGH3XH7tV9NQYhftT0zYUzBhxwv+zYmDYGH3XH7dV9NQYhftT0zYUzBhxvv+zYmDYGH3bH7tV9NQYhftT0zYUzBhxwv+zYmDYGH3XH7dV9NQYhftT0zYUzBhxuv+zYmDYGH3XH7tV9NQYhftT0zYUzBhxwv+zYmDYGH3XH7dV9NQYhftT0zYUzBhxvv+zYmDYGH3bH7tV9NQYhftT0zYUzBhxwv+zYmDYGH3XH7dV9NQYhftT0zYUzBhxuv+zYmDYGH3XH7tV9NQYhftT0zYUzBhxwv+zYmDYGH3XH7dV9NQYhftT0zYUzBhxvv+zYmDYGH3bH7tV9NQYhftT0zYUzBhxwv+zYmDYGH3XH7dV9NQYhftT0zYUzBhxuv+zYmDYGH3XH7tV9NQYhftT0zYUzBhxwv+zYmDYGH3XH7dV9NQYhftT0zYUzBhxvv+zYmDYGH3bH7tV9NQYhftT0zYUzBhxwv+zYmDYGH3XH7dV9NQYhftT0zYUzBhxuv+zYmDYGH3XH7tV9NQYhftT0zYUzBhxwv+zYmDYGH3XH7dV9NQYhftT0zYUzBhxvv+zYmDYGH3bH7tV9NQYhftT0zYUzBhxwv+zYmDYGH3XH7dV9NQYhftT0zYUzBhxuv+zYmDYGH3XH7tV9NQYhftT0zYUzBhxwv+zYmDYGH3XH7dV9NQYhftT0zYUzBhxvv+zYmDYGH3bH7tV9NQYhftT0zYUzBg=="
+                type="audio/wav">
+        </audio>
+        <audio id="successSound" preload="auto">
+            <source
+                src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBTGH0fPTgjMGHm7A7+OZSA0PVanu8blqFgU7k9n1unEiBC13yO7ZfS0GI33T89GFNwUec8Lu1n4wBhxqv+zclzQGH3XH7tR+NQYgftT0zYUzBhxwv+zYmDYGH3XH7dV9NQYhftT0zYUzBhxvv+zYmDYGH3bH7tV9NQYhftT0zYUzBhxwv+zYmDYGH3XH7dV9NQYhftT0zYUzBhxuv+zYmDYGH3XH7tV9NQYhftT0zYUzBhxwv+zYmDYGH3XH7dV9NQYhftT0zYUzBhxvv+zYmDYGH3bH7tV9NQYhftT0zYUzBhxwv+zYmDYGH3XH7dV9NQYhftT0zYUzBhxuv+zYmDYGH3XH7tV9NQYhftT0zYUzBhxwv+zYmDYGH3XH7dV9NQYhftT0zYUzBhxvv+zYmDYGH3bH7tV9NQYhftT0zYUzBhxwv+zYmDYGH3XH7dV9NQYhftT0zYUzBhxuv+zYmDYGH3XH7tV9NQYhftT0zYUzBhxwv+zYmDYGH3XH7dV9NQYhftT0zYUzBhxvv+zYmDYGH3bH7tV9NQYhftT0zYUzBhxwv+zYmDYGH3XH7dV9NQYhftT0zYUzBhxuv+zYmDYGH3XH7tV9NQYhftT0zYUzBhxwv+zYmDYGH3XH7dV9NQYhftT0zYUzBhxvv+zYmDYGH3bH7tV9NQYhftT0zYUzBhxwv+zYmDYGH3XH7dV9NQYhftT0zYUzBhxuv+zYmDYGH3XH7tV9NQYhftT0zYUzBhxwv+zYmDYGH3XH7dV9NQYhftT0zYUzBhxvv+zYmDYGH3bH7tV9NQYhftT0zYUzBhxwv+zYmDYGH3XH7dV9NQYhftT0zYUzBhxuv+zYmDYGH3XH7tV9NQYhftT0zYUzBhxwv+zYmDYGH3XH7dV9NQYhftT0zYUzBhxvv+zYmDYGH3bH7tV9NQYhftT0zYUzBhxwv+zYmDYGH3XH7dV9NQYhftT0zYUzBhxuv+zYmDYGH3XH7tV9NQYhftT0zYUzBhxwv+zYmDYGH3XH7dV9NQYhftT0zYUzBhxvv+zYmDYGH3bH7tV9NQYhftT0zYUzBg=="
+                type="audio/wav">
+        </audio>
+
+        <script src="script.js"></script>
+        <script>feather.replace();</script>
+    </body>
+</html>
