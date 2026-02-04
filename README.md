@@ -74,18 +74,12 @@ smart-home-frontend/
 
 ---
 
-## 📸 Screenshots
-
-(Add project screenshots here)
-
----
-
 ## 👨‍💻 Author
 
 **Uveash Rangrezz**
 
 - GitHub: https://github.com/Uveash-Rangrezz02
-- LinkedIn: (Add your LinkedIn link here)
+- Linkedin: Uveash Rangrezz
 
 ---
 
